@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startup Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F7F5F0;--white:#FFFFFF;--dark:#0F0D0A;--mid:#3D3A34;
+  --muted:#8A8578;--dim:#C8C4BC;--border:#E4E0D8;
+  --accent:#FF4D00;--accent2:#CC3D00;--accent-pale:rgba(255,77,0,0.08);
+  --green:#16A34A;--blue:#2563EB;
+  --serif:'Cabinet Grotesk',sans-serif;--body:'Instrument Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--dark);font-family:var(--body);}
+
+/* NAV */
+nav{padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(247,245,240,0.9);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:var(--serif);font-size:1.2rem;font-weight:900;color:var(--dark);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.85rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--dark);}
+.nav-cta{background:var(--dark);color:#fff;padding:0.55rem 1.3rem;border-radius:6px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:background 0.2s;}
+.nav-cta:hover{background:var(--accent);}
+
+/* HERO */
+.hero{padding:7rem 3rem 5rem;max-width:1000px;margin:0 auto;text-align:center;}
+.hero-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-pale);border:1px solid rgba(255,77,0,0.15);padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:1.5rem;}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,7vw,6rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em;margin-bottom:1.5rem;color:var(--dark);}
+.hero h1 .accent{color:var(--accent);}
+.hero h1 .underline{position:relative;display:inline-block;}
+.hero h1 .underline::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:var(--accent);border-radius:2px;}
+.hero-sub{font-size:1.15rem;color:var(--muted);line-height:1.8;max-width:580px;margin:0 auto 2.5rem;}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-dark{background:var(--dark);color:#fff;padding:0.9rem 2rem;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.2s;}
+.btn-dark:hover{background:var(--accent);}
+.btn-outline{border:1.5px solid var(--border);color:var(--mid);padding:0.9rem 2rem;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-logos{display:flex;align-items:center;justify-content:center;gap:0.8rem;font-size:0.82rem;color:var(--muted);}
+.hero-logos-badges{display:flex;gap:0.5rem;}
+.investor-badge{background:var(--white);border:1px solid var(--border);color:var(--mid);font-size:0.72rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:20px;}
+
+/* PROBLEM */
+.problem-section{background:var(--dark);color:#fff;padding:6rem 3rem;}
+.problem-inner{max-width:1000px;margin:0 auto;}
+.section-kicker{font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+.section-h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:1.5rem;}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;}
+.problem-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.8rem;}
+.problem-icon{font-size:1.8rem;margin-bottom:1rem;}
+.problem-card h3{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;}
+.problem-card p{font-size:0.88rem;color:rgba(255,255,255,0.5);line-height:1.7;}
+
+/* SOLUTION */
+.solution-section{padding:6rem 3rem;max-width:1100px;margin:0 auto;}
+.solution-header{text-align:center;margin-bottom:4rem;}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.solution-card{padding:2rem;border:1px solid var(--border);border-radius:14px;background:var(--white);transition:all 0.3s;}
+.solution-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.solution-icon-wrap{width:52px;height:52px;border-radius:12px;background:var(--accent-pale);border:1px solid rgba(255,77,0,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.2rem;}
+.solution-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:0.6rem;}
+.solution-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+
+/* METRICS */
+.metrics-section{background:var(--accent);color:#fff;padding:5rem 3rem;}
+.metrics-inner{max-width:900px;margin:0 auto;text-align:center;}
+.metrics-title{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:900;margin-bottom:3rem;letter-spacing:-0.02em;}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;}
+.metric-num{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:0.3rem;}
+.metric-label{font-size:0.8rem;opacity:0.7;line-height:1.4;}
+
+/* HOW IT WORKS */
+.howitworks-section{padding:6rem 3rem;max-width:900px;margin:0 auto;}
+.howitworks-header{text-align:center;margin-bottom:4rem;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.timeline-item{display:grid;grid-template-columns:auto 1fr;gap:2rem;position:relative;}
+.timeline-item:not(:last-child)::before{content:'';position:absolute;left:27px;top:56px;bottom:0;width:1px;background:var(--border);}
+.timeline-left{display:flex;flex-direction:column;align-items:center;gap:0;}
+.timeline-num{width:56px;height:56px;border-radius:50%;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:900;flex-shrink:0;}
+.timeline-right{padding:0 0 3rem;}
+.timeline-right h3{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;margin-top:0.8rem;}
+.timeline-right p{font-size:0.88rem;color:var(--muted);line-height:1.7;}
+
+/* TEAM */
+.team-section{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 3rem;}
+.team-inner{max-width:900px;margin:0 auto;}
+.team-header{text-align:center;margin-bottom:3rem;}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.team-card{text-align:center;padding:1.5rem;}
+.team-photo{width:80px;height:80px;border-radius:50%;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;}
+.team-name{font-family:var(--serif);font-size:1rem;font-weight:700;margin-bottom:0.2rem;}
+.team-title{font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;}
+.team-prev{font-size:0.75rem;color:var(--accent);font-weight:600;}
+
+/* CTA */
+.pitch-cta{padding:6rem 3rem;text-align:center;}
+.pitch-cta h2{font-family:var(--serif);font-size:clamp(2rem,5vw,4rem);font-weight:900;letter-spacing:-0.02em;margin-bottom:1rem;}
+.pitch-cta p{color:var(--muted);margin-bottom:2rem;font-size:1rem;}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:var(--serif);font-size:1rem;font-weight:900;color:var(--dark);}
+.footer-logo span{color:var(--accent);}
+.footer-copy{font-size:0.78rem;color:var(--muted);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.78rem;color:var(--muted);text-decoration:none;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero,.problem-section,.solution-section,.howitworks-section,.team-section,.pitch-cta{padding:4rem 1.5rem;}
+  .problem-grid,.solution-grid,.team-grid{grid-template-columns:1fr;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" id="nav-logo"></a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" id="nav-cta"></a>
+</nav>
+
+<section class="hero">
+  <div class="hero-label" id="hero-label"></div>
+  <h1 id="hero-title"></h1>
+  <p class="hero-sub" id="hero-sub"></p>
+  <div class="hero-cta">
+    <a href="#solution" class="btn-dark" id="hero-cta1"></a>
+    <a href="#contact" class="btn-outline" id="hero-cta2"></a>
+  </div>
+  <div class="hero-logos">
+    <span>Backed by</span>
+    <div class="hero-logos-badges" id="hero-badges"></div>
+  </div>
+</section>
+
+<section class="problem-section" id="problem">
+  <div class="problem-inner">
+    <div class="reveal">
+      <p class="section-kicker">The problem</p>
+      <h2 class="section-h2" id="problem-title"></h2>
+    </div>
+    <div class="problem-grid" id="problem-grid"></div>
+  </div>
+</section>
+
+<section class="solution-section" id="solution">
+  <div class="solution-header reveal">
+    <p class="section-kicker" style="color:var(--accent);">Our solution</p>
+    <h2 class="section-h2" style="color:var(--dark)" id="solution-title"></h2>
+    <p style="color:var(--muted);margin-top:0.5rem;" id="solution-sub"></p>
+  </div>
+  <div class="solution-grid" id="solution-grid"></div>
+</section>
+
+<section class="metrics-section">
+  <div class="metrics-inner">
+    <h2 class="metrics-title" id="metrics-title"></h2>
+    <div class="metrics-grid" id="metrics-grid"></div>
+  </div>
+</section>
+
+<section class="howitworks-section">
+  <div class="howitworks-header reveal">
+    <p class="section-kicker" style="color:var(--accent)">How it works</p>
+    <h2 class="section-h2" id="how-title"></h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="team-section" id="team">
+  <div class="team-inner">
+    <div class="team-header reveal">
+      <p class="section-kicker" style="color:var(--accent)">The team</p>
+      <h2 class="section-h2" id="team-title"></h2>
+    </div>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+</section>
+
+<section class="pitch-cta" id="contact">
+  <h2 id="cta-title"></h2>
+  <p id="cta-sub"></p>
+  <div class="cta-group" style="margin-bottom:3rem;">
+    <a href="mailto:hello@forgeai.io?subject=Demo%20Request" class="btn-dark" id="cta-btn1"></a>
+    <a href="mailto:investors@forgeai.io?subject=Pitch%20Deck%20Request" class="btn-outline" id="cta-btn2"></a>
+  </div>
+  <div id="contact-cards" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;"></div>
+</section>
+
+<footer>
+  <span class="footer-logo" id="footer-logo"></span>
+  <span class="footer-copy" id="footer-copy"></span>
+  <div class="footer-links">
+    <a href="mailto:privacy@forgeai.io">Privacy</a>
+    <a href="mailto:legal@forgeai.io">Terms</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — EDIT ONLY HERE
+   ============================================================ */
+const CONFIG = {
+  brand: "Forge<span style='color:var(--accent)'>AI</span>",
+  navCta: "Request demo",
+  year: 2025,
+
+  hero: {
+    label: "🚀 Series A — £4.2M raised",
+    title: `AI that turns <span class="accent">data into decisions.</span><br><span class="underline">Instantly.</span>`,
+    sub: "ForgeAI connects to your existing data sources and surfaces the insights your team needs — in plain English, in seconds.",
+    cta1: "See how it works →",
+    cta2: "Request investor deck",
+    badges: ["Y Combinator","a16z","Sequoia"],
+  },
+
+  problem: {
+    title: "Companies are drowning in data but starving for insight.",
+    cards: [
+      { icon:"📊", title:"Analysts are overwhelmed", desc:"The average data team spends 67% of their time just cleaning and preparing data — not actually analysing it." },
+      { icon:"⏳", title:"Decisions are delayed", desc:"By the time a report is ready, the business has moved on. Slow data means wrong decisions." },
+      { icon:"🔒", title:"Insights stay locked in tools", desc:"Dashboards that only data scientists can read. Critical insights that never reach the people who need them." },
+      { icon:"💸", title:"The cost is enormous", desc:"Companies lose an average of £4.3M per year to poor data quality and delayed decision-making." },
+    ]
+  },
+
+  solution: {
+    title: "ForgeAI changes everything.",
+    sub: "Connect your data. Ask questions in plain English. Get answers in seconds.",
+    cards: [
+      { icon:"🔗", title:"Universal connectors", desc:"Connect to 200+ data sources in one click — Salesforce, Postgres, BigQuery, Snowflake, and more." },
+      { icon:"🤖", title:"Natural language queries", desc:"Ask 'What drove revenue growth last quarter?' and get an instant, accurate answer with sources." },
+      { icon:"📈", title:"Auto-generated dashboards", desc:"ForgeAI automatically creates and updates dashboards based on what your team actually cares about." },
+      { icon:"🔔", title:"Proactive alerts", desc:"Get notified when something unusual happens in your data — before it becomes a problem." },
+      { icon:"👥", title:"Built for teams", desc:"Share insights, annotate charts, and collaborate in real-time. Data becomes a team sport." },
+      { icon:"🛡️", title:"Enterprise-grade security", desc:"SOC 2 Type II, GDPR compliant, end-to-end encryption. Your data never leaves your infrastructure." },
+    ]
+  },
+
+  metrics: {
+    title: "The numbers speak for themselves.",
+    items: [
+      { num:"2.4M", label:"Queries processed daily" },
+      { num:"340%", label:"Average ROI in year 1" },
+      { num:"87%", label:"Reduction in time-to-insight" },
+      { num:"£4.2M", label:"Series A raised" },
+    ]
+  },
+
+  how: {
+    title: "From data to decision in 3 steps.",
+    steps: [
+      { num:"01", title:"Connect your data", desc:"Link your databases, CRMs, and analytics tools in minutes. No engineering required. We handle the complexity." },
+      { num:"02", title:"Ask anything", desc:"Type your question in plain English. ForgeAI understands context, handles ambiguity, and knows your business." },
+      { num:"03", title:"Share and act", desc:"Get shareable, interactive answers. Set up alerts. Build dashboards. Your whole team stays aligned." },
+    ]
+  },
+
+  team: {
+    title: "Built by people who've been there.",
+    members: [
+      { emoji:"👨‍💻", name:"James Park", title:"CEO & Co-founder", prev:"Ex-Palantir, Stanford CS" },
+      { emoji:"👩‍🔬", name:"Dr. Aisha Osei", title:"CTO & Co-founder", prev:"Ex-DeepMind, PhD Cambridge" },
+      { emoji:"📈", name:"Tom Bradley", title:"COO & Co-founder", prev:"Ex-McKinsey, Wharton MBA" },
+    ]
+  },
+
+  cta: {
+    title: "Ready to transform your data?",
+    sub: "Join 200+ companies already using ForgeAI to make faster, smarter decisions.",
+    btn1: "Request a demo →",
+    btn2: "Download pitch deck",
+  },
+  contact: [
+    { icon:"✉️", label:"Email us", value:"hello@forgeai.io", href:"mailto:hello@forgeai.io" },
+    { icon:"📞", label:"Call us", value:"+44 20 0000 0000", href:"tel:+442000000000" },
+    { icon:"💬", label:"Book a demo", value:"calendly.com/forgeai", href:"https://calendly.com" },
+  ],
+};
+/* ============================================================
+   END CONFIG
+   ============================================================ */
+
+document.getElementById('nav-logo').innerHTML = CONFIG.brand;
+document.getElementById('nav-cta').textContent = CONFIG.navCta;
+document.getElementById('hero-label').textContent = CONFIG.hero.label;
+document.getElementById('hero-title').innerHTML = CONFIG.hero.title;
+document.getElementById('hero-sub').textContent = CONFIG.hero.sub;
+document.getElementById('hero-cta1').textContent = CONFIG.hero.cta1;
+document.getElementById('hero-cta2').textContent = CONFIG.hero.cta2;
+document.getElementById('problem-title').textContent = CONFIG.problem.title;
+document.getElementById('solution-title').textContent = CONFIG.solution.title;
+document.getElementById('solution-sub').textContent = CONFIG.solution.sub;
+document.getElementById('metrics-title').textContent = CONFIG.metrics.title;
+document.getElementById('how-title').textContent = CONFIG.how.title;
+document.getElementById('team-title').textContent = CONFIG.team.title;
+document.getElementById('cta-title').textContent = CONFIG.cta.title;
+document.getElementById('cta-sub').textContent = CONFIG.cta.sub;
+document.getElementById('cta-btn1').textContent = CONFIG.cta.btn1;
+document.getElementById('cta-btn2').textContent = CONFIG.cta.btn2;
+document.getElementById('contact-cards').innerHTML = CONFIG.contact.map(c=>`
+  <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:1.8rem 2.5rem;text-align:center;min-width:180px;">
+    <div style="font-size:1.6rem;margin-bottom:0.6rem;">${c.icon}</div>
+    <div style="font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">${c.label}</div>
+    <a href="${c.href}" style="font-size:0.88rem;color:var(--text);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">${c.value}</a>
+  </div>`).join('');
+document.getElementById('footer-logo').innerHTML = CONFIG.brand;
+document.getElementById('footer-copy').textContent = `© ${CONFIG.year} ForgeAI Inc. All rights reserved.`;
+
+document.getElementById('hero-badges').innerHTML = CONFIG.hero.badges.map(b=>`<span class="investor-badge">${b}</span>`).join('');
+
+document.getElementById('problem-grid').innerHTML = CONFIG.problem.cards.map(c=>`
+  <div class="problem-card reveal">
+    <div class="problem-icon">${c.icon}</div>
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+  </div>`).join('');
+
+document.getElementById('solution-grid').innerHTML = CONFIG.solution.cards.map(c=>`
+  <div class="solution-card reveal">
+    <div class="solution-icon-wrap">${c.icon}</div>
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+  </div>`).join('');
+
+document.getElementById('metrics-grid').innerHTML = CONFIG.metrics.items.map(m=>`
+  <div class="reveal">
+    <div class="metric-num">${m.num}</div>
+    <div class="metric-label">${m.label}</div>
+  </div>`).join('');
+
+document.getElementById('timeline').innerHTML = CONFIG.how.steps.map(s=>`
+  <div class="timeline-item reveal">
+    <div class="timeline-left"><div class="timeline-num">${s.num}</div></div>
+    <div class="timeline-right">
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+    </div>
+  </div>`).join('');
+
+document.getElementById('team-grid').innerHTML = CONFIG.team.members.map(m=>`
+  <div class="team-card reveal">
+    <div class="team-photo">${m.emoji}</div>
+    <div class="team-name">${m.name}</div>
+    <div class="team-title">${m.title}</div>
+    <div class="team-prev">${m.prev}</div>
+  </div>`).join('');
+
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
